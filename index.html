@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sufiyan – The Passionate Footballer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a1a2a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .content-wrapper {
+            background-color: rgba(10, 26, 42, 0.85);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(10, 26, 42, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff4500;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff4500;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff4500;
+        }
+
+        .nav-links .active {
+            color: #ff4500;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 5px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            color: #ff4500;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .cta-button {
+            background-color: #ff4500;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s;
+            border: 2px solid #ff4500;
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: #ff4500;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 69, 0, 0.3);
+        }
+
+        /* Main Content */
+        main {
+            padding-bottom: 3rem;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .page-header h2 {
+            font-size: 2.5rem;
+            color: #ff4500;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #ddd;
+        }
+
+        /* About Section */
+        .about-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(20, 30, 48, 0.9);
+            padding: 2.5rem;
+            border-radius: 10px;
+            border-left: 5px solid #ff4500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-text h2 {
+            color: #ff4500;
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(20, 30, 48, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 1rem;
+        }
+
+        .stat-item i {
+            font-size: 2.5rem;
+            color: #ff4500;
+            margin-bottom: 10px;
+        }
+
+        .stat-item .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Training Schedule */
+        .training-schedule {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: rgba(20, 30, 48, 0.9);
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+        }
+
+        .training-schedule h3 {
+            color: #ff4500;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .day-card {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ff4500;
+        }
+
+        .day-card h4 {
+            color: #ff4500;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: rgba(20, 30, 48, 0.9);
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+        }
+
+        .progress-tracker h3 {
+            color: #ff4500;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .skill-progress {
+            margin-top: 2rem;
+        }
+
+        .skill-progress label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        .skill-progress label span {
+            float: right;
+            color: #ff4500;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: #333;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4500, #ff6a00);
+            border-radius: 6px;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Training Tips Section */
+        .tips-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background-color: rgba(20, 30, 48, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+            transition: transform 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-card i {
+            font-size: 2.5rem;
+            color: #ff4500;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            color: #ff4500;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .tip-card ul {
+            margin-left: 1.5rem;
+            color: #ddd;
+        }
+
+        .tip-card li {
+            margin-bottom: 8px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background-color: rgba(20, 30, 48, 0.9);
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h4 {
+            color: #ff4500;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: #ff4500;
+            width: 25px;
+        }
+
+        .coaching-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #ff4500;
+        }
+
+        .coaching-info h4 {
+            color: #ff4500;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .coaching-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: all 0.3s;
+        }
+
+        .coaching-btn:hover {
+            background-color: #e03d00;
+            transform: translateY(-2px);
+        }
+
+        /* Interactive Features */
+        .interactive-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .challenge-timer {
+            background-color: rgba(20, 30, 48, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+            text-align: center;
+        }
+
+        .challenge-timer h4 {
+            color: #ff4500;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .timer {
+            font-size: 3rem;
+            color: #ff4500;
+            margin: 1.5rem 0;
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .challenge-btn {
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .challenge-btn:hover {
+            background-color: #e03d00;
+            transform: translateY(-2px);
+        }
+
+        .skill-checklist {
+            background-color: rgba(20, 30, 48, 0.9);
+            padding: 2rem;
+            border-radius: 10px;
+            border-top: 5px solid #ff4500;
+        }
+
+        .skill-checklist h4 {
+            color: #ff4500;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .skill-checklist ul {
+            list-style: none;
+        }
+
+        .skill-checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-checklist input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: #ff4500;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .skills-section h2 {
+            text-align: center;
+            color: #ff4500;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-box {
+            background-color: rgba(20, 30, 48, 0.9);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid #ff4500;
+            display: flex;
+            flex-direction: column;
+            min-height: 650px;
+        }
+
+        .skill-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 69, 0, 0.2);
+        }
+
+        .skill-header {
+            padding: 1.5rem;
+            background-color: rgba(255, 69, 0, 0.1);
+            text-align: center;
+        }
+
+        .skill-header h3 {
+            color: #ff4500;
+            font-size: 1.5rem;
+        }
+
+        .skill-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .skill-content p {
+            color: #ddd;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Video Controls */
+        .video-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+            gap: 10px;
+        }
+
+        .video-btn {
+            background-color: rgba(255, 69, 0, 0.2);
+            color: #ff4500;
+            border: 1px solid #ff4500;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .video-btn:hover {
+            background-color: #ff4500;
+            color: white;
+        }
+
+        /* Follow-Up Video Section */
+        .follow-up-section {
+            margin-top: auto;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 69, 0, 0.3);
+        }
+
+        .follow-up-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .follow-up-header h4 {
+            color: #ff4500;
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .follow-up-header i {
+            color: #ff4500;
+            font-size: 1.2rem;
+        }
+
+        .follow-up-video {
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .follow-up-video p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Streamable Video Container */
+        .streamable-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .streamable-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* YouTube Shorts Badge */
+        .shorts-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #FF0050, #FF0000);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 20, 35, 0.95);
+            padding: 2rem;
+            text-align: center;
+            border-top: 2px solid #ff4500;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            color: #ff4500;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-links a {
+            color: #f0f0f0;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #ff4500;
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Full Screen Modal */
+        .fullscreen-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .fullscreen-modal.active {
+            display: flex;
+        }
+
+        .fullscreen-content {
+            width: 90%;
+            height: 90%;
+            max-width: 1200px;
+            max-height: 800px;
+            position: relative;
+        }
+
+        .fullscreen-video {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .close-fullscreen {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background-color: #ff4500;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            z-index: 1001;
+        }
+
+        .close-fullscreen:hover {
+            background-color: #e03d00;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links li {
+                margin-left: 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .page-header h2 {
+                font-size: 2rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            .skill-box {
+                min-height: 700px;
+            }
+            
+            .fullscreen-content {
+                width: 95%;
+                height: 70%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Navigation -->
+        <nav>
+            <div class="logo">
+                <i class="fas fa-futbol"></i>
+                <span>Sufiyan Football</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#fitness">Fitness</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Sufiyan - The Passionate Footballer</h1>
+                <p>Mastering the beautiful game, one skill at a time</p>
+                <a href="#skills" class="cta-button">View My Skills</a>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main>
+            <!-- About Section -->
+            <section id="about">
+                <div class="page-header">
+                    <h2>About Sufiyan</h2>
+                    <p>The Passionate Footballer - Dedicated to Excellence</p>
+                </div>
+                
+                <div class="about-container">
+                    <div class="about-text">
+                        <h2>Dedicated & Passionate Athlete</h2>
+                        <p>Sufiyan is a dedicated and passionate athlete who lives and breathes football. With an unwavering commitment to excellence, he has spent countless hours perfecting his craft on the pitch, developing both technical skills and physical fitness to compete at the highest level.</p>
+                        
+                        <p>His love for the beautiful game goes beyond just playing—it's a lifestyle. From early morning training sessions to late-night practice drills, Sufiyan embodies the spirit of a true sportsman. His athletic prowess is matched only by his determination to continuously improve and push his limits.</p>
+                        
+                        <p>Whether it's mastering intricate dribbling techniques, perfecting powerful shots, or maintaining peak physical condition through rigorous fitness routines, Sufiyan approaches every aspect of football with enthusiasm and dedication. His journey is a testament to what can be achieved through hard work, passion, and an unrelenting love for the sport.</p>
+                    </div>
+                    
+                    <div class="about-image">
+                        <h2 style="color: #ff4500; margin-bottom: 2rem;">Athletic Profile</h2>
+                        <div class="stats">
+                            <div class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                <div class="number">10+</div>
+                                <div class="label">Years Playing</div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-trophy"></i>
+                                <div class="number">15+</div>
+                                <div class="label">Tournaments</div>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-running"></i>
+                                <div class="number">Daily</div>
+                                <div class="label">Training</div>
+                            </div>
+                        </div>
+                        <!-- ADDED CONTACT DETAILS HERE -->
+                        <p style="text-align: center; margin-top: 1.5rem; color: #ddd;">
+                            <i class="fas fa-envelope"></i> Sufiboy02@gmail.com<br>
+                            <i class="fas fa-phone"></i> +126754890<br>
+                            <i class="fas fa-map-marker-alt"></i> Kinshasa, DRC Congo
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Training Schedule -->
+            <section id="training">
+                <div class="training-schedule">
+                    <h3>Weekly Training Schedule</h3>
+                    <div class="schedule-grid">
+                        <div class="day-card">
+                            <h4>Monday</h4>
+                            <p>Cardio & Agility Drills - 90 minutes</p>
+                            <p><small>Focus: Speed and endurance</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Tuesday</h4>
+                            <p>Technical Skills Practice - 2 hours</p>
+                            <p><small>Focus: Ball control and dribbling</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Wednesday</h4>
+                            <p>Strength Training - 60 minutes</p>
+                            <p><small>Focus: Core and leg strength</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Thursday</h4>
+                            <p>Match Simulation - 2 hours</p>
+                            <p><small>Focus: Tactical awareness</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Friday</h4>
+                            <p>Rest & Recovery</p>
+                            <p><small>Focus: Active recovery and stretching</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Saturday</h4>
+                            <p>Competitive Match</p>
+                            <p><small>Focus: Real game experience</small></p>
+                        </div>
+                        <div class="day-card">
+                            <h4>Sunday</h4>
+                            <p>Skill Refinement - 90 minutes</p>
+                            <p><small>Focus: Weak foot and advanced skills</small></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Tracker - UPDATED (Passing Precision and Shooting Accuracy Removed) -->
+            <section id="progress">
+                <div class="progress-tracker">
+                    <h3>Skill Progress Tracker</h3>
+                    <p style="text-align: center; margin-bottom: 2rem; color: #ddd;">Track my skill development journey</p>
+                    
+                    <div class="skill-progress">
+                        <label>Around the World: <span>85%</span></label>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+                        
+                        <label>Rainbow Flick: <span>90%</span></label>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                        
+                        <label>Flip Flap (Elastico): <span>80%</span></label>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div></div>
+                        
+                        <!-- Passing Precision and Shooting Accuracy have been removed -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills">
+                <div class="skills-section">
+                    <h2>Football Skills & Techniques</h2>
+                    <div class="skills-grid">
+                        <!-- Box 1: Around the World -->
+                        <div class="skill-box">
+                            <div class="skill-header">
+                                <h3>Around the World</h3>
+                            </div>
+                            <div class="skill-content">
+                                <div class="video-container">
+                                    <iframe 
+                                        src="https://www.youtube.com/embed/UKn02GXvs34?rel=0&modestbranding=1&controls=1&playsinline=1" 
+                                        title="Around the World Football Skill" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-controls">
+                                    <button class="video-btn fullscreen-btn" data-video-id="UKn02GXvs34" data-video-type="youtube" data-title="Around the World Tutorial">
+                                        <i class="fas fa-expand"></i> Full Screen
+                                    </button>
+                                </div>
+                                <p>Master the iconic "Around the World" trick where the ball makes a complete circle around the leg before being controlled again. This advanced skill requires excellent ball control, timing, and coordination.</p>
+                                <p><strong>Key Facts:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd; margin-bottom: 1rem;">
+                                    <li>Originated in Brazil and popularized by Ronaldinho</li>
+                                    <li>Requires precise foot-eye coordination and timing</li>
+                                    <li>Can be performed with both dominant and weak foot</li>
+                                    <li>Builds exceptional ball control and balance</li>
+                                    <li>Often used as a warm-up exercise by professionals</li>
+                                    <li>Mastery takes 6-12 months of consistent practice</li>
+                                </ul>
+                                
+                                <!-- Follow-Up Video Section -->
+                                <div class="follow-up-section">
+                                    <div class="follow-up-header">
+                                        <i class="fas fa-video"></i>
+                                        <h4>My Around the World Skill</h4>
+                                    </div>
+                                    <div class="follow-up-video">
+                                        <p>Watch my execution of the Around the World skill:</p>
+                                        
+                                        <!-- STREAMABLE VIDEO FOR AROUND THE WORLD -->
+                                        <div class="streamable-container">
+                                            <iframe id="around-world-streamable" allow="fullscreen" allowfullscreen height="100%" src="https://streamable.com/e/0lojfl?" width="100%" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe>
+                                        </div>
+                                        
+                                        <div class="video-controls">
+                                            <button class="video-btn fullscreen-btn" data-video-id="around-world-streamable" data-video-type="streamable" data-title="My Around the World Skill">
+                                                <i class="fas fa-expand"></i> Full Screen
+                                            </button>
+                                        </div>
+                                        
+                                        <p style="font-size: 0.9rem; color: #aaa; margin-top: 10px;">
+                                            <i class="fas fa-info-circle"></i> Practice tip: Start with small circles and gradually increase the height as you improve your control.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box 2: Rainbow Flick -->
+                        <div class="skill-box">
+                            <div class="skill-header">
+                                <h3>Rainbow Flick <span class="shorts-badge">SHORTS</span></h3>
+                            </div>
+                            <div class="skill-content">
+                                <div class="video-container">
+                                    <iframe 
+                                        src="https://www.youtube.com/embed/sYXAM_A5pl0?rel=0&modestbranding=1&controls=1&playsinline=1" 
+                                        title="Rainbow Flick Football Skill" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-controls">
+                                    <button class="video-btn fullscreen-btn" data-video-id="sYXAM_A5pl0" data-video-type="youtube" data-title="Rainbow Flick Tutorial">
+                                        <i class="fas fa-expand"></i> Full Screen
+                                    </button>
+                                </div>
+                                <p>The Rainbow Flick is an advanced football trick where the player uses their heel to flick the ball over their own head and the opponent's head simultaneously.</p>
+                                <p><strong>Key Facts:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd; margin-bottom: 1rem;">
+                                    <li>First performed professionally by Jay-Jay Okocha</li>
+                                    <li>Requires exceptional timing and spatial awareness</li>
+                                    <li>Most effective against approaching defenders</li>
+                                    <li>Builds creativity and improvisation skills</li>
+                                    <li>Can be performed while stationary or moving</li>
+                                    <li>Considered one of the most visually impressive tricks</li>
+                                </ul>
+                                
+                                <!-- Follow-Up Video Section -->
+                                <div class="follow-up-section">
+                                    <div class="follow-up-header">
+                                        <i class="fas fa-video"></i>
+                                        <h4>My Rainbow Flick Skill</h4>
+                                    </div>
+                                    <div class="follow-up-video">
+                                        <p>Watch my execution of the Rainbow Flick skill:</p>
+                                        
+                                        <!-- STREAMABLE VIDEO FOR RAINBOW FLICK -->
+                                        <div class="streamable-container">
+                                            <iframe id="rainbow-flick-streamable" allow="fullscreen" allowfullscreen height="100%" src="https://streamable.com/e/usqpgw?" width="100%" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe>
+                                        </div>
+                                        
+                                        <div class="video-controls">
+                                            <button class="video-btn fullscreen-btn" data-video-id="rainbow-flick-streamable" data-video-type="streamable" data-title="My Rainbow Flick Skill">
+                                                <i class="fas fa-expand"></i> Full Screen
+                                            </button>
+                                        </div>
+                                        
+                                        <p style="font-size: 0.9rem; color: #aaa; margin-top: 10px;">
+                                            <i class="fas fa-info-circle"></i> Practice tip: Master the basic flick motion first before attempting to clear an opponent's head.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box 3: Flip Flap (Elastico) - UPDATED VIDEO LINK -->
+<div class="skill-box">
+    <div class="skill-header">
+        <h3>Flip Flap (Elastico)</h3>
+    </div>
+    <div class="skill-content">
+        <!-- UPDATED VIDEO CONTAINER WITH NEW YOUTUBE SHORTS LINK -->
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/buIIl-PHrsc?rel=0&modestbranding=1&controls=1&playsinline=1" 
+                title="Flip Flap Elastico Football Skill" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-controls">
+            <!-- UPDATED BUTTON WITH NEW VIDEO ID -->
+            <button class="video-btn fullscreen-btn" data-video-id="buIIl-PHrsc" data-video-type="youtube" data-title="Flip Flap Tutorial">
+                <i class="fas fa-expand"></i> Full Screen
+            </button>
+        </div>
+        
+        <!-- Skill description and facts remain the same -->
+        <p>The Flip Flap (Elastico) is a dribbling move that involves quickly moving the ball from one side to the other using the outside and inside of the foot in rapid succession.</p>
+        <p><strong>Key Facts:</strong></p>
+        <ul style="margin-left: 1.5rem; color: #ddd; margin-bottom: 1rem;">
+            <li>Invented by Brazilian player Rivellino in 1970s</li>
+            <li>Popularized by Ronaldinho in modern football</li>
+            <li>Requires quick footwork and deception</li>
+            <li>Extremely effective in 1v1 situations</li>
+            <li>Can be performed at various speeds</li>
+            <li>Builds ambidextrous foot control</li>
+        </ul>
+        
+        <!-- Follow-Up Video Section -->
+        <div class="follow-up-section">
+            <div class="follow-up-header">
+                <i class="fas fa-video"></i>
+                <h4>My Flip Flap Skill</h4>
+            </div>
+            <div class="follow-up-video">
+                <p>Watch my execution of the Flip Flap (Elastico) skill:</p>
+                
+                <!-- STREAMABLE VIDEO FOR FLIP FLAP -->
+                <div class="streamable-container">
+                    <iframe id="flip-flap-streamable" allow="fullscreen" allowfullscreen height="100%" src="https://streamable.com/e/ikjznp?" width="100%" style="border:none; width:100%; height:100%; position:absolute; left:0px; top:0px; overflow:hidden;"></iframe>
+                </div>
+                
+                <div class="video-controls">
+                    <button class="video-btn fullscreen-btn" data-video-id="flip-flap-streamable" data-video-type="streamable" data-title="My Flip Flap Skill">
+                        <i class="fas fa-expand"></i> Full Screen
+                    </button>
+                </div>
+                
+                <p style="font-size: 0.9rem; color: #aaa; margin-top: 10px;">
+                    <i class="fas fa-info-circle"></i> Practice tip: Start slow and focus on the foot movement pattern before increasing speed.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Fitness Section - UPDATED (Nutrition Video Updated, Recovery Section Removed) -->
+            <section id="fitness">
+                <div class="skills-section">
+                    <h2>Football Fitness & Training</h2>
+                    <div class="skills-grid">
+                        <!-- Fitness Training Box -->
+                        <div class="skill-box">
+                            <div class="skill-header">
+                                <h3>Football Fitness Training</h3>
+                            </div>
+                            <div class="skill-content">
+                                <div class="video-container">
+                                    <iframe 
+                                        src="https://www.youtube.com/embed/ceCxQOfQO8I?rel=0&modestbranding=1&controls=1&playsinline=1" 
+                                        title="Football Fitness Training" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-controls">
+                                    <button class="video-btn fullscreen-btn" data-video-id="ceCxQOfQO8I" data-video-type="youtube" data-title="Football Fitness Training">
+                                        <i class="fas fa-expand"></i> Full Screen
+                                    </button>
+                                </div>
+                                
+                                <p>Proper fitness training is essential for football performance. This includes cardio, strength, agility, and endurance exercises tailored specifically for football players.</p>
+                                
+                                <p><strong>Essential Fitness Components:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd; margin-bottom: 1rem;">
+                                    <li><strong>Cardiovascular Endurance:</strong> 90-minute match running capacity</li>
+                                    <li><strong>Muscular Strength:</strong> Power for shooting and tackling</li>
+                                    <li><strong>Agility & Speed:</strong> Quick direction changes and sprints</li>
+                                    <li><strong>Flexibility:</strong> Injury prevention and range of motion</li>
+                                    <li><strong>Explosive Power:</strong> Jumping and explosive movements</li>
+                                    <li><strong>Core Stability:</strong> Balance and injury prevention</li>
+                                </ul>
+                                
+                                <p><strong>Weekly Fitness Routine:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd;">
+                                    <li>Monday: Interval running (30 mins) + Core workout</li>
+                                    <li>Tuesday: Strength training (legs & upper body)</li>
+                                    <li>Wednesday: Agility ladder & cone drills</li>
+                                    <li>Thursday: Plyometrics & explosive exercises</li>
+                                    <li>Friday: Active recovery & stretching</li>
+                                    <li>Saturday: Match simulation fitness</li>
+                                    <li>Sunday: Rest & mobility work</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Diet & Nutrition Box - VIDEO UPDATED -->
+                        <div class="skill-box">
+                            <div class="skill-header">
+                                <h3>Football Nutrition Guide</h3>
+                            </div>
+                            <div class="skill-content">
+                                <div class="video-container">
+                                    <!-- UPDATED VIDEO SOURCE -->
+                                    <iframe 
+                                        src="https://www.youtube.com/embed/injWQVe6ak8?rel=0&modestbranding=1&controls=1&playsinline=1" 
+                                        title="Football Nutrition Guide" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-controls">
+                                    <button class="video-btn fullscreen-btn" data-video-id="injWQVe6ak8" data-video-type="youtube" data-title="Football Nutrition Guide">
+                                        <i class="fas fa-expand"></i> Full Screen
+                                    </button>
+                                </div>
+                                
+                                <p>Proper nutrition fuels performance, aids recovery, and helps prevent injuries. Football players need a balanced diet with specific timing for optimal results.</p>
+                                
+                                <p><strong>Daily Nutritional Requirements:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd; margin-bottom: 1rem;">
+                                    <li><strong>Carbohydrates:</strong> 6-10g per kg body weight for energy</li>
+                                    <li><strong>Protein:</strong> 1.6-2.2g per kg for muscle repair</li>
+                                    <li><strong>Fats:</strong> 1-1.5g per kg for hormone function</li>
+                                    <li><strong>Hydration:</strong> 3-4 liters daily, more in hot conditions</li>
+                                    <li><strong>Vitamins/Minerals:</strong> Fruits, vegetables, and supplements</li>
+                                    <li><strong>Timing:</strong> Pre/during/post training nutrition crucial</li>
+                                </ul>
+                                
+                                <p><strong>Sample Football Diet:</strong></p>
+                                <ul style="margin-left: 1.5rem; color: #ddd;">
+                                    <li><strong>Breakfast:</strong> Oatmeal, eggs, fruit, Greek yogurt</li>
+                                    <li><strong>Pre-Training:</strong> Banana, whole grain toast (2-3 hours before)</li>
+                                    <li><strong>Post-Training:</strong> Protein shake within 30 minutes</li>
+                                    <li><strong>Lunch:</strong> Chicken/rice, vegetables, avocado</li>
+                                    <li><strong>Dinner:</strong> Fish, sweet potato, broccoli, quinoa</li>
+                                    <li><strong>Snacks:</strong> Nuts, protein bars, fruit, smoothies</li>
+                                    <li><strong>Game Day:</strong> Light meal 3-4 hours before match</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Recovery & Injury Prevention Box HAS BEEN REMOVED -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Training Tips Section -->
+            <section id="tips">
+                <div class="page-header">
+                    <h2>Football Training Tips</h2>
+                    <p>Expert advice for improving your game</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <!-- ENHANCED FITNESS TIPS CARD -->
+                    <div class="tip-card">
+                        <i class="fas fa-running"></i>
+                        <h4>Complete Football Fitness Guide</h4>
+                        <p><strong>Fitness Improvement Tips:</strong></p>
+                        <ul>
+                            <li><strong>Cardio Training:</strong> Interval sprints - 30 seconds sprint, 90 seconds walk (repeat 10x)</li>
+                            <li><strong>Strength Building:</strong> Squats, lunges, and calf raises 3x weekly</li>
+                            <li><strong>Plyometrics:</strong> Box jumps and skipping for explosive power</li>
+                            <li><strong>Agility:</strong> Cone drills and ladder exercises for quick direction changes</li>
+                            <li><strong>Endurance:</strong> 5K runs twice weekly to build stamina</li>
+                        </ul>
+                        <p><strong>Diet for Performance:</strong></p>
+                        <ul>
+                            <li><strong>Pre-Training:</strong> Complex carbs (oatmeal, brown rice) 2-3 hours before</li>
+                            <li><strong>During:</strong> Hydrate with electrolyte drinks</li>
+                            <li><strong>Post-Training:</strong> Protein shake within 30 minutes for muscle recovery</li>
+                            <li><strong>Daily:</strong> 3L water minimum, lean proteins, colorful vegetables</li>
+                            <li><strong>Game Day:</strong> Light, carb-focused meal 3-4 hours before match</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Football Diet</h4>
+                        <ul>
+                            <li>Protein: Chicken, fish, eggs for recovery</li>
+                            <li>Carbs: Whole grains for energy</li>
+                            <li>Hydration: 3+ liters water daily</li>
+                            <li>Pre-match: Light meal 3 hours before</li>
+                            <li>Post-match: Protein within 30 minutes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <i class="fas fa-futbol"></i>
+                        <h4>Skill Improvement</h4>
+                        <ul>
+                            <li>Practice daily for 30+ minutes</li>
+                            <li>Use both feet equally</li>
+                            <li>Watch professional players</li>
+                            <li>Record and analyze your play</li>
+                            <li>Join competitive matches weekly</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Features -->
+            <section id="interactive" class="interactive-section">
+                <div class="page-header">
+                    <h2>Interactive Features</h2>
+                    <p>Test your skills and track your progress</p>
+                </div>
+                
+                <div class="interactive-grid">
+                    <div class="challenge-timer">
+                        <h4>Skill Challenge Timer</h4>
+                        <p>Time yourself practicing a specific skill:</p>
+                        <div class="timer" id="timer">00:00:00</div>
+                        <button class="challenge-btn" onclick="startTimer()">Start Challenge</button>
+                        <button class="challenge-btn" onclick="stopTimer()" style="background-color: #333; margin-left: 10px;">Stop</button>
+                        <button class="challenge-btn" onclick="resetTimer()" style="background-color: #666;">Reset</button>
+                    </div>
+                    
+                    <div class="skill-checklist">
+                        <h4>Weekly Skill Checklist</h4>
+                        <p>Track your weekly training completion:</p>
+                        <ul>
+                            <li><input type="checkbox" id="skill1"> Around the World Practice (30 mins)</li>
+                            <li><input type="checkbox" id="skill2"> Rainbow Flick Drills (20 mins)</li>
+                            <li><input type="checkbox" id="skill3"> Flip Flap Practice (25 mins)</li>
+                            <li><input type="checkbox" id="skill4"> Cardio Training (45 mins)</li>
+                            <li><input type="checkbox" id="skill5"> Strength Exercises (30 mins)</li>
+                            <li><input type="checkbox" id="skill6"> Match Play (60 mins)</li>
+                        </ul>
+                        <button class="challenge-btn" onclick="resetChecklist()" style="margin-top: 20px; background-color: #666;">Reset Checklist</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section - EMAIL UPDATED -->
+            <section id="contact" class="contact-section">
+                <h3 style="color: #ff4500; text-align: center; font-size: 2rem; margin-bottom: 1.5rem;">Contact & Coaching</h3>
+                
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h4>Get In Touch</h4>
+                        <!-- EMAIL UPDATED -->
+                        <p><i class="fas fa-envelope"></i> Email: Sufiboy02@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> Phone: +126754890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Location: Kinshasa, DRC Congo</p>
+                        <p><i class="fas fa-clock"></i> Training Hours: Mon-Sat, 6AM-8PM</p>
+                        <p><i class="fas fa-futbol"></i> Specialization: Skill Development & Fitness</p>
+                    </div>
+                    
+                    <div class="coaching-info">
+                        <h4>Personal Coaching</h4>
+                        <p>Interested in personalized football training? I offer one-on-one coaching sessions for aspiring footballers of all skill levels.</p>
+                        <p><strong>What you'll get:</strong></p>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem;">
+                            <li>Customized training programs</li>
+                            <li>Skill-specific drills</li>
+                            <li>Fitness & nutrition plans</li>
+                            <li>Game strategy sessions</li>
+                            <li>Progress tracking & feedback</li>
+                        </ul>
+                        <button class="coaching-btn" onclick="alert('Coaching inquiry sent! I will contact you within 24 hours.')">Request Coaching Session</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-futbol"></i> Sufiyan Football
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 Sufiyan - The Passionate Footballer. All rights reserved.<br>
+                    Dedicated to the beautiful game.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Full Screen Modal -->
+    <div id="fullscreenModal" class="fullscreen-modal">
+        <div class="fullscreen-content">
+            <button class="close-fullscreen" onclick="closeFullscreen()">
+                <i class="fas fa-times"></i> Close
+            </button>
+            <iframe id="fullscreen-video" class="fullscreen-video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        // Timer functionality
+        let timerInterval;
+        let timerSeconds = 0;
+        let timerRunning = false;
+
+        function startTimer() {
+            if (!timerRunning) {
+                timerRunning = true;
+                timerInterval = setInterval(function() {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            if (timerRunning) {
+                timerRunning = false;
+                clearInterval(timerInterval);
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerSeconds = 0;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timerSeconds / 3600);
+            const minutes = Math.floor((timerSeconds % 3600) / 60);
+            const seconds = timerSeconds % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Checklist functionality
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('.skill-checklist input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            alert('Checklist reset! Start fresh for the new week.');
+        }
+
+        // Fullscreen functionality
+        const fullscreenModal = document.getElementById('fullscreenModal');
+        const fullscreenVideo = document.getElementById('fullscreen-video');
+
+        // Add event listeners to all fullscreen buttons
+        document.querySelectorAll('.fullscreen-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const videoId = this.getAttribute('data-video-id');
+                const videoType = this.getAttribute('data-video-type');
+                const title = this.getAttribute('data-title');
+                
+                openFullscreen(videoId, videoType, title);
+            });
+        });
+
+        function openFullscreen(videoId, videoType, title) {
+            let videoUrl = '';
+            
+            if (videoType === 'youtube') {
+                videoUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&controls=1`;
+            } else if (videoType === 'streamable') {
+                const iframe = document.getElementById(videoId);
+                if (iframe) {
+                    videoUrl = iframe.src;
+                }
+            }
+            
+            if (videoUrl) {
+                fullscreenVideo.src = videoUrl;
+                fullscreenModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeFullscreen() {
+            fullscreenModal.classList.remove('active');
+            fullscreenVideo.src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside the video
+        fullscreenModal.addEventListener('click', function(e) {
+            if (e.target === fullscreenModal) {
+                closeFullscreen();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && fullscreenModal.classList.contains('active')) {
+                closeFullscreen();
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Initialize timer display
+        updateTimerDisplay();
+    </script>
+</body>
+</html>
